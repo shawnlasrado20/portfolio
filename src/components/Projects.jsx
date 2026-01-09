@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../contexts/ThemeContext';
 import { fetchUserRepos, processRepos } from '../utils/github';
-import { enhanceProject, curateGenAIProjects, shouldExcludeProject } from '../utils/projectUtils';
+import { enhanceProject, curateGenAIProjects, shouldExcludeProject, hasValidDescription } from '../utils/projectUtils';
 import { swipifyProject } from '../data/projects';
 import ProjectDetail from './ProjectDetail';
 import { fadeIn, transitions, viewport } from '../utils/animations';
@@ -23,7 +23,7 @@ export default function Projects() {
         
         const enhancedGenAI = categorized.genaiMl
           .map(enhanceProject)
-          .filter(p => !shouldExcludeProject(p));
+          .filter(p => !shouldExcludeProject(p) && hasValidDescription(p));
         const curatedGenAI = curateGenAIProjects(enhancedGenAI);
         
         setProjects(curatedGenAI);

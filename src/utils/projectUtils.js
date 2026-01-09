@@ -110,6 +110,14 @@ const EXCLUDED_PROJECTS = [
   'amazon-delivery-time-prediction-ml',
   'Integrated_Retail_Analytics_ML',
   'integrated-retail-analytics-ml',
+  'FoodManagement_ML',
+  'food-management-ml',
+  'Fish_Classifier_ML',
+  'fish-classifier-ml',
+  'Shopper_Spectrum_ML',
+  'shopper-spectrum-ml',
+  'Zomato_Data_ML',
+  'zomato-data-ml',
 ];
 
 /**
@@ -126,11 +134,33 @@ export function shouldExcludeProject(project) {
 }
 
 /**
+ * Check if project has meaningful content
+ */
+export function hasValidDescription(project) {
+  const desc = project.description || '';
+  // Filter out projects with no description or generic placeholder text
+  const invalidPatterns = [
+    'project details coming soon',
+    'coming soon',
+    'details coming soon',
+    'tbd',
+    'to be determined'
+  ];
+  
+  const hasValidDesc = desc.length > 20 && 
+    !invalidPatterns.some(pattern => desc.toLowerCase().includes(pattern));
+  
+  return hasValidDesc;
+}
+
+/**
  * Curate projects - limit to top 3-4 GenAI projects and filter excluded ones
  */
 export function curateGenAIProjects(projects) {
-  // Filter out excluded projects
-  const filtered = projects.filter(p => !shouldExcludeProject(p));
+  // Filter out excluded projects and projects without valid descriptions
+  const filtered = projects.filter(p => 
+    !shouldExcludeProject(p) && hasValidDescription(p)
+  );
   
   // Sort by relevance (could use stars, recency, or other signals)
   const sorted = [...filtered].sort((a, b) => {
