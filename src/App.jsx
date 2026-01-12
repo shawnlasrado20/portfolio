@@ -1,4 +1,5 @@
 import { useTheme } from './contexts/ThemeContext';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -32,6 +33,7 @@ function App() {
           <p>© {new Date().getFullYear()} Shawn Lasrado</p>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
